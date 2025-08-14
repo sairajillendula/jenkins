@@ -1,5 +1,6 @@
 pipeline {
     agent any
+HEAD
 
     stages {
         stage('Checkout') {
@@ -38,4 +39,20 @@ pipeline {
     }
 }
 
+
+    tools {
+        jdk 'Java17'
+        maven 'Maven3'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                bat 'mvn -v'
+                bat 'mvn clean package'
+            }
+        }
+    }
+}
+
+a3de167 (Mini Jenkins CI/CD project)
 
